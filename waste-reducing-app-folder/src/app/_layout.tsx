@@ -34,7 +34,7 @@ export default function RootLayout() {
                           mode="contained"
                           onPress={async () => {
                             await authClient.signOut();
-                            router.reload();
+                            router.replace("/(tabs)");
                           }}
                         >
                           Hello, {session.user.name.split(" ")[0]}

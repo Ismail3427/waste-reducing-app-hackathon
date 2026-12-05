@@ -8,6 +8,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@react-native-vector-icons/material-design-icons": "^14.0.0",
+    "axios": "^1.22.0",
     "better-auth": "^1.7.24",
     "expo": "~58.0.25",
     "expo-constants": "~58.0.16",

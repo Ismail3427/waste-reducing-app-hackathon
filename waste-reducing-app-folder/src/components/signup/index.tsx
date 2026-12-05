@@ -4,6 +4,7 @@ import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 import { Link, router } from "expo-router";
 import Toast from "react-native-toast-message";
+import axios from "axios";
 
 const SignupComponent = () => {
   const [email, setEmail] = useState("");
@@ -12,11 +13,28 @@ const SignupComponent = () => {
 
   const handleLogin = async () => {
     try {
-      const response = await authClient.signUp.email({
-        email,
-        password,
-        name,
-      });
+      const response = await authClient.signUp.email(
+        {
+          email,
+          password,
+          name,
+        },
+        {
+          onSuccess: async (context: any) => {
+            const userId = context.data.user.id;
+            const email = context.data.user.email;
+
+            const response = await axios.post(
+              "http://localhost:8000/user/create/",
+              {
+                id: userId,
+                email,
+              },
+            );
+            console.log("User creation response:", response.data);
+          },
+        },
+      );
       if (response.error) {
         Toast.show({
           type: "error",
