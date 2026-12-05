@@ -6,7 +6,23 @@ import { jwt } from "better-auth/plugins";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
-  baseURL: "http://localhost:3000/",
+  baseURL: "http://localhost:8081",
+  trustedOrigins: [
+    "wastereducingappfolder://",
+    ...(process.env.NODE_ENV === "development"
+      ? [
+          "exp://", // Trust any host of the exp:// scheme
+          "exp://**", // Trust all Expo URLs (wildcard matching)
+          "exp://192.168.*.*:*/**", // Trust 192.168.x.x IP range with any port and path
+        ]
+      : []),
+  ],
+  fetchOptions: {
+    onError: (context: any) => {
+      console.log("Error Status:", context.response.status);
+      console.log("Failed URL:", context.response.url);
+    },
+  },
   plugins: [
     expo(),
     jwt({

@@ -19,7 +19,6 @@ dependencies = [
     "psycopg2-binary>=2.9.13",
     "python-dotenv>=1.2.4",
     "tensorflow==2.18",
-    "tensorflow-metal>=1.2.0",
 ]
 
 [project.scripts]
