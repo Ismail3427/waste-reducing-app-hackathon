@@ -22,4 +22,5 @@ urlpatterns = [
     path("api/", include("rest_framework.urls")),
     path("conversation/", include("conversation_ai.urls")),
     path("user/", include("user.urls")),
+    path("cnn/", include("cnn_ai.urls"))
 ]

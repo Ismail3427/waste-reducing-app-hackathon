@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Button, TextInput } from "react-native-paper";
 import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 import { Link, router } from "expo-router";
 import Toast from "react-native-toast-message";
 import axios from "axios";
+import { AppText } from "../../../text";
 
 const SignupComponent = () => {
   const [email, setEmail] = useState("");
@@ -71,7 +72,7 @@ const SignupComponent = () => {
   return (
     <View style={styles.main}>
       <View style={styles.item}>
-        <Text>Full Name</Text>
+        <AppText>Full Name</AppText>
         <TextInput
           placeholder="Test User"
           value={name}
@@ -79,7 +80,7 @@ const SignupComponent = () => {
         />
       </View>
       <View style={styles.item}>
-        <Text>Email Address</Text>
+        <AppText>Email Address</AppText>
         <TextInput
           placeholder="user@example.com"
           keyboardType="email-address"
@@ -88,7 +89,7 @@ const SignupComponent = () => {
         />
       </View>
       <View style={styles.item}>
-        <Text>Password</Text>
+        <AppText>Password</AppText>
         <TextInput
           placeholder="SuperSecurePassword1234!"
           secureTextEntry
@@ -100,7 +101,7 @@ const SignupComponent = () => {
         Create an Account
       </Button>
       <Link href="/login">
-        <Text style={styles.text}>Login</Text>
+        <AppText style={styles.text}>Login</AppText>
       </Link>
     </View>
   );
