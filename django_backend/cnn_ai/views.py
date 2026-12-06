@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .models import Image, Project
 from user.models import User
+from django.core import serializers
 
 import base64
 import jwt
@@ -34,11 +35,21 @@ def get_projects_for_user(request):
 
     parsed_token = parse_jwt(token)
     user_id = parsed_token.get("userId")
-    
-    print(user_id)
 
     user = User.objects.get(userId=user_id)
 
     projects = Project.objects.filter(user=user)
 
-    return Response({"projects": projects}, status=200)
+    filtered_projects = []
+
+    for project in projects:
+        filtered_projects.append(
+            {
+                "prediction": project.prediction,
+                "image": project.image.image.url,
+                "user": project.user.userId,
+                "id": project.id
+            }
+        )
+
+    return Response({"projects": filtered_projects}, status=200)
