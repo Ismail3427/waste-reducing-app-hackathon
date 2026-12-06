@@ -2,21 +2,13 @@
 
 import { auth } from "./auth";
 import * as jose from "jose";
-import { requestHeaders } from "expo-server";
 
-export async function createUserIdJWT() {
-  const rawHeaders = requestHeaders();
-  const readableHeaders = new Headers();
-
-  rawHeaders.forEach((value: string, key: string) =>
-    readableHeaders.set(key, value),
-  );
-
-  console.log(`Cookie: ${rawHeaders.get("cookie")}`);
-
-  const session = await auth.api.getSession({ headers: readableHeaders });
-
-  console.log(session);
+export async function createUserIdJWT(cookie: string) {
+  const cleanCookie = cookie?.replace(/^;\s*/, "").trim();
+  
+  const session = await auth.api.getSession({
+    headers: new Headers({ cookie: cleanCookie }),
+  });
 
   const userId = session?.user?.id;
   const email = session?.user?.email;

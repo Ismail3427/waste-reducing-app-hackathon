@@ -11,12 +11,13 @@ export default function Index() {
   useEffect(() => {
     if (session) {
       async function run() {
+        const cookie = await authClient.getCookie();
         const response = await axios.post(
           `${process.env.EXPO_PUBLIC_API_URL}/cnn/get/`,
           null,
           {
             headers: {
-              UserJWT: (await createUserIdJWT())!,
+              UserJWT: (await createUserIdJWT(cookie))!,
             },
           },
         );
@@ -27,9 +28,9 @@ export default function Index() {
     } else {
       setData(null);
     }
-  });
+  }, []);
 
-  console.log(data);
+  console.log(`Data: ${data}`);
 
   return (
     <ScrollView contentContainerStyle={styles.mainContainer}>

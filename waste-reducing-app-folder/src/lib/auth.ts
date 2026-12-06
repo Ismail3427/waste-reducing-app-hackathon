@@ -1,9 +1,10 @@
+(globalThis as any).__METRO_GLOBAL_PREFIX__ = "";
+
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "./prisma";
 import { expo } from "@better-auth/expo";
 import { jwt } from "better-auth/plugins";
-import axios from "axios";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
@@ -22,7 +23,7 @@ export const auth = betterAuth({
     onError: (context: any) => {
       console.log("Error Status:", context.response.status);
       console.log("Failed URL:", context.response.url);
-    }
+    },
   },
   plugins: [
     expo(),
@@ -37,5 +38,5 @@ export const auth = betterAuth({
       },
     }),
   ],
-  emailAndPassword: { enabled: true }
+  emailAndPassword: { enabled: true },
 });

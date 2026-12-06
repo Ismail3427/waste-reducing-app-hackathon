@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@better-auth/expo": "^1.7.24",
+    "@better-auth/expo": "^1.7.29",
     "@expo-google-fonts/itim": "^0.4.1",
     "@expo/ui": "~58.1.0",
     "@expo/vector-icons": "^15.1.1",
@@ -11,7 +11,7 @@
     "@prisma/client": "^7.10.1",
     "@react-native-vector-icons/material-design-icons": "^14.0.0",
     "axios": "^1.22.0",
-    "better-auth": "^1.7.24",
+    "better-auth": "^1.7.29",
     "expo": "~58.1.1",
     "expo-constants": "~58.0.16",
     "expo-dev-client": "~58.0.22",
