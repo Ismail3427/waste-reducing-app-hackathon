@@ -98,6 +98,14 @@ export default function RootLayout() {
                 headerTransparent: false,
               }}
             />
+            <Stack.Screen
+              name="conversation/[id]"
+              options={{
+                title: "Conversation",
+                headerShown: true,
+                headerTransparent: false,
+              }}
+            />
           </Stack>
         </PaperProvider>
         <Toast />

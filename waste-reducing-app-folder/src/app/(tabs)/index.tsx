@@ -2,8 +2,9 @@ import { createUserIdJWT } from "@/lib/functions";
 import { authClient } from "@/lib/auth-client";
 import axios from "axios";
 import { Suspense, useEffect, useState } from "react";
-import { View, StyleSheet, ScrollView, Image } from "react-native";
+import { View, StyleSheet, ScrollView, Image, Pressable } from "react-native";
 import { AppText } from "../../../text";
+import { router } from "expo-router";
 
 export default function Index() {
   const { data: session } = authClient.useSession();
@@ -50,7 +51,16 @@ export default function Index() {
             {data && (data as any).projects ? (
               (data as any).projects.length > 0 ? (
                 (data as any).projects.map((item: any, index: number) => (
-                  <View key={item.id ?? index} style={styles.projectCard}>
+                  <Pressable
+                    key={item.id ?? index}
+                    style={styles.projectCard}
+                    onPress={() =>
+                      router.push({
+                        pathname: `/conversation/[id]`,
+                        params: { id: item.id },
+                      })
+                    }
+                  >
                     {typeof item.image === "string" &&
                       item.image.startsWith("http") && (
                         <Image
@@ -67,7 +77,7 @@ export default function Index() {
                         Waste classification
                       </AppText>
                     </View>
-                  </View>
+                  </Pressable>
                 ))
               ) : (
                 <View style={styles.emptyCard}>

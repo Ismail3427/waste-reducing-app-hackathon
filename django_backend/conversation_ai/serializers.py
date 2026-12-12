@@ -7,7 +7,5 @@ class CreateConversationSerializer(serializers.Serializer):
     role = serializers.CharField()
 
 class ContinueConversationSerializer(serializers.Serializer):
-    userId = serializers.CharField()
     content = serializers.CharField(allow_null=False)
     role = serializers.CharField()
-    conversationId = serializers.CharField()
