@@ -39,7 +39,7 @@ def get_projects_for_user(request):
 
     user = User.objects.get(userId=user_id)
 
-    projects = Project.objects.filter(user=user)
+    projects = Project.objects.filter(user=user).order_by("-created_at")
 
     filtered_projects = []
 
