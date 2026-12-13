@@ -2,33 +2,62 @@ import { createUserIdJWT } from "@/lib/functions";
 import { authClient } from "@/lib/auth-client";
 import axios from "axios";
 import { Suspense, useEffect, useState } from "react";
-import { View, StyleSheet, ScrollView, Image, Pressable } from "react-native";
+import {
+  Alert,
+  Image,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import { AppText } from "../../../text";
 import { router } from "expo-router";
+
+async function fetchProjects() {
+  const cookie = await authClient.getCookie();
+  const response = await axios.post(
+    `${process.env.EXPO_PUBLIC_API_URL}/cnn/get/`,
+    null,
+    {
+      headers: {
+        UserJWT: (await createUserIdJWT(cookie))!,
+      },
+    },
+  );
+  return response.data;
+}
 
 export default function Index() {
   const { data: session, isPending } = authClient.useSession();
   const [data, setData] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
   const userId = session?.user.id;
 
   useEffect(() => {
     if (!userId) return;
 
     async function run() {
-      const cookie = await authClient.getCookie();
-      const response = await axios.post(
-        `${process.env.EXPO_PUBLIC_API_URL}/cnn/get/`,
-        null,
-        {
-          headers: {
-            UserJWT: (await createUserIdJWT(cookie))!,
-          },
-        },
-      );
-      setData(response.data);
+      setData(await fetchProjects());
     }
     run();
   }, [userId]);
+
+  const onRefresh = async () => {
+    if (!userId) return;
+
+    setRefreshing(true);
+    try {
+      setData(await fetchProjects());
+    } catch (error) {
+      Alert.alert(
+        "Could not refresh conversations",
+        error instanceof Error ? error.message : "Please try again.",
+      );
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   if (isPending) {
     return (
@@ -57,7 +86,12 @@ export default function Index() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.mainContainer}>
+    <ScrollView
+      contentContainerStyle={styles.mainContainer}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }
+    >
       <View style={styles.content}>
         <AppText style={styles.pageTitle}>Your conversations</AppText>
         <View style={styles.conversations}>
