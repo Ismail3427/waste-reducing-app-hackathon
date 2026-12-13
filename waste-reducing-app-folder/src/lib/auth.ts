@@ -8,7 +8,7 @@ import { jwt } from "better-auth/plugins";
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "postgresql" }),
-  baseURL: "http://localhost:8081",
+  baseURL: `${process.env.EXPO_PUBLIC_BETTER_AUTH_URL}`,
   trustedOrigins: [
     "wastereducingappfolder://",
     ...(process.env.NODE_ENV === "development"

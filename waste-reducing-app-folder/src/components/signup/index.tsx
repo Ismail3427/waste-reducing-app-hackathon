@@ -26,7 +26,7 @@ const SignupComponent = () => {
             const email = context.data.user.email;
 
             const response = await axios.post(
-              "http://localhost:8000/user/create/",
+              `${process.env.EXPO_PUBLIC_API_URL}/user/create/`,
               {
                 id: userId,
                 email,
@@ -37,6 +37,7 @@ const SignupComponent = () => {
         },
       );
       if (response.error) {
+        console.error(response.error)
         Toast.show({
           type: "error",
           text1: response.error.message || "Signup failed",

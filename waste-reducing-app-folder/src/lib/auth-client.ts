@@ -4,7 +4,7 @@ import * as SecureStore from "expo-secure-store";
 import { jwtClient } from "better-auth/client/plugins";
 
 export const authClient = createAuthClient({
-  baseURL: "http://localhost:8081",
+  baseURL: `${process.env.EXPO_PUBLIC_BETTER_AUTH_URL}`,
   plugins: [
     expoClient({
       scheme: "wastereducingappfolder",

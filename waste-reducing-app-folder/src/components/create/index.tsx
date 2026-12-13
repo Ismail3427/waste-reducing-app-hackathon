@@ -1,5 +1,6 @@
 import { useState } from "react";
 import * as ImagePicker from "expo-image-picker";
+import * as ImageManipulator from "expo-image-manipulator";
 import { File } from "expo-file-system";
 import { Ionicons } from "@expo/vector-icons";
 import {
@@ -46,13 +47,29 @@ const CreateAConversationComponent = () => {
       const cookie = await authClient.getCookie();
       const formData = new FormData();
       formData.append("role", "user");
-      const fileName = selectedImage.fileName ?? "item.jpg";
+      const maxDimension = 640;
+      const actions =
+        Math.max(selectedImage.width, selectedImage.height) > maxDimension
+          ? [
+              {
+                resize:
+                  selectedImage.width >= selectedImage.height
+                    ? { width: maxDimension }
+                    : { height: maxDimension },
+              },
+            ]
+          : [];
+      const compressedImage = await ImageManipulator.manipulateAsync(
+        selectedImage.uri,
+        actions,
+        { compress: 0.6, format: ImageManipulator.SaveFormat.JPEG },
+      );
 
       if (Platform.OS === "web") {
-        const imageResponse = await fetch(selectedImage.uri);
-        formData.append("image", await imageResponse.blob(), fileName);
+        const imageResponse = await fetch(compressedImage.uri);
+        formData.append("image", await imageResponse.blob(), "item.jpg");
       } else {
-        formData.append("image", new File(selectedImage.uri), fileName);
+        formData.append("image", new File(compressedImage.uri), "item.jpg");
       }
 
       const projectId = await createConversationRequest(cookie, formData);
