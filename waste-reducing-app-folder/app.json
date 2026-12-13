@@ -19,7 +19,10 @@
         "monochromeImage": "./assets/images/icon.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.ismail3427.wastereducingappfolder"
+      "package": "com.ismail3427.wastereducingappfolder",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "output": "server",
@@ -33,7 +36,7 @@
         }
       ],
       "expo-router",
-       [
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#ffffff",
@@ -52,6 +55,17 @@
       "typedRoutes": true,
       "reactCompiler": true,
       "reactServerFunctions": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f32c0481-1559-4394-b486-7447a7ab2cbe"
+      }
+    },
+    "owner": "ismail3427"
   }
 }
