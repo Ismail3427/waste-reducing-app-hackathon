@@ -12,6 +12,7 @@ dependencies = [
     "django-cloudinary-storage>=0.3.0",
     "django-cors-headers>=4.9.0",
     "djangorestframework>=3.18.3",
+    "gunicorn>=23.0.0",
     "keras>=3.16.0",
     "ollama>=0.6.5",
     "pillow>=13.0.0",
