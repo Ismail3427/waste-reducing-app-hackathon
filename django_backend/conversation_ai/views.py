@@ -15,6 +15,10 @@ import ollama
 from rest_framework.response import Response
 from django.conf import settings
 import jwt
+import os
+from ollama import Client
+
+ollama_client = Client(host=os.getenv("OLLAMA_HOST"))
 
 WASTE_CLASSES = (
     "batteries",
