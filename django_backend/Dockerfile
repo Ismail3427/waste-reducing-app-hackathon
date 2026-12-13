@@ -8,6 +8,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_LINK_MODE=copy \
     PATH="/app/.venv/bin:$PATH"
 
+ENV CUDA_VISIBLE_DEVICES="-1"
+ENV TF_CPP_MIN_LOG_LEVEL="2"
+
 WORKDIR /app
 
 RUN apt-get update \
