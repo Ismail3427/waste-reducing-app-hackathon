@@ -23,6 +23,38 @@ export async function createUserIdJWT(cookie: string) {
   return await jwt;
 }
 
+export async function createConversationRequest(
+  cookie: string,
+  formData: FormData,
+): Promise<string> {
+  const userJWT = await createUserIdJWT(cookie);
+  const response = await fetch(
+    `${process.env.EXPO_PUBLIC_API_URL}/conversation/create/`,
+    {
+      method: "POST",
+      headers: { UserJWT: userJWT },
+      body: formData,
+    },
+  );
+  const result: { id?: unknown; error?: unknown; detail?: unknown } =
+    await response.json();
+
+  if (!response.ok) {
+    const message =
+      typeof result.error === "string"
+        ? result.error
+        : typeof result.detail === "string"
+          ? result.detail
+          : "Could not create your project.";
+    throw new Error(message);
+  }
+  if (typeof result.id !== "string") {
+    throw new Error("The server did not return a project ID.");
+  }
+
+  return result.id;
+}
+
 export async function continueConversationRequest(
   cookie: string,
   conversationId: string,

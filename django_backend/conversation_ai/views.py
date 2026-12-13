@@ -16,7 +16,6 @@ from rest_framework.response import Response
 from django.conf import settings
 import jwt
 
-
 WASTE_CLASSES = (
     "batteries",
     "cans_all_type",
@@ -107,10 +106,10 @@ def create_conversation(request):
         models.Message.objects.create(
             conversation=conversation,
             role=clean_data["role"],
-            content=clean_data["content"],
+            content=f"How do a dispose of {" ".join(prediction.split("_"))}",
         )
         image = Image.objects.create(image=clean_data["image"])
-        Project.objects.create(
+        project = Project.objects.create(
             prediction=prediction,
             image=image,
             conversation=conversation,
@@ -125,7 +124,7 @@ def create_conversation(request):
     models.Message.objects.create(
         conversation=conversation, role="system", content=reply
     )
-    return Response({"message": reply})
+    return Response({"message": reply, "id": str(project.id)})
 
 
 @api_view(["POST"])

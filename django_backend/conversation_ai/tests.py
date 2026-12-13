@@ -88,6 +88,7 @@ class CreateConversationTests(APITestCase):
         self.assertEqual(Conversation.objects.count(), 1)
         self.assertEqual(Image.objects.count(), 1)
         project = Project.objects.get()
+        self.assertEqual(response.data["id"], str(project.id))
         conversation = Conversation.objects.get()
         self.assertEqual(project.user, self.user)
         self.assertEqual(project.conversation, conversation)

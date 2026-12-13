@@ -1,11 +1,25 @@
 import { useState } from "react";
 import * as ImagePicker from "expo-image-picker";
+import { File } from "expo-file-system";
 import { Ionicons } from "@expo/vector-icons";
-import { Alert, Image, Pressable, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Image,
+  Pressable,
+  Platform,
+  StyleSheet,
+  View,
+} from "react-native";
+import { router } from "expo-router";
+import { authClient } from "@/lib/auth-client";
+import { createConversationRequest } from "@/lib/functions";
 import { AppText } from "../../../text";
 
 const CreateAConversationComponent = () => {
-  const [imageUri, setImageUri] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] =
+    useState<ImagePicker.ImagePickerAsset | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
 
   const pickImage = async () => {
     try {
@@ -14,7 +28,7 @@ const CreateAConversationComponent = () => {
       });
 
       if (!result.canceled) {
-        setImageUri(result.assets[0].uri);
+        setSelectedImage(result.assets[0]);
       }
     } catch (error) {
       Alert.alert(
@@ -24,12 +38,45 @@ const CreateAConversationComponent = () => {
     }
   };
 
+  const createAndCheck = async () => {
+    if (!selectedImage || isCreating) return;
+
+    setIsCreating(true);
+    try {
+      const cookie = await authClient.getCookie();
+      const formData = new FormData();
+      formData.append("role", "user");
+      const fileName = selectedImage.fileName ?? "item.jpg";
+
+      if (Platform.OS === "web") {
+        const imageResponse = await fetch(selectedImage.uri);
+        formData.append("image", await imageResponse.blob(), fileName);
+      } else {
+        formData.append("image", new File(selectedImage.uri), fileName);
+      }
+
+      const projectId = await createConversationRequest(cookie, formData);
+
+      router.push({
+        pathname: "/conversation/[id]",
+        params: { id: projectId },
+      });
+    } catch (error) {
+      Alert.alert(
+        "Could not create your project",
+        error instanceof Error ? error.message : "Please try again.",
+      );
+    } finally {
+      setIsCreating(false);
+    }
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.heading}>
         <AppText style={styles.title}>What are you throwing away?</AppText>
         <AppText style={styles.subtitle}>
-          Add a photo and we'll help you figure out what to do with it.
+          Add a photo and we&apos;ll help you figure out what to do with it.
         </AppText>
       </View>
 
@@ -38,19 +85,19 @@ const CreateAConversationComponent = () => {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={
-            imageUri ? "Choose a different image" : "Upload an image"
+            selectedImage ? "Choose a different image" : "Upload an image"
           }
           onPress={pickImage}
           style={({ pressed }) => [
             styles.uploadArea,
-            imageUri && styles.uploadAreaWithImage,
+            selectedImage && styles.uploadAreaWithImage,
             pressed && styles.pressed,
           ]}
         >
-          {imageUri ? (
+          {selectedImage ? (
             <Image
               accessibilityLabel="Selected item"
-              source={{ uri: imageUri }}
+              source={{ uri: selectedImage.uri }}
               style={styles.preview}
               resizeMode="cover"
             />
@@ -74,7 +121,7 @@ const CreateAConversationComponent = () => {
           )}
         </Pressable>
 
-        {imageUri && (
+        {selectedImage && (
           <Pressable
             accessibilityRole="button"
             onPress={pickImage}
@@ -89,13 +136,23 @@ const CreateAConversationComponent = () => {
 
         <Pressable
           accessibilityRole="button"
+          accessibilityState={{ disabled: !selectedImage || isCreating }}
+          disabled={!selectedImage || isCreating}
+          onPress={createAndCheck}
           style={({ pressed }) => [
             styles.createButton,
+            (!selectedImage || isCreating) && styles.createButtonDisabled,
             pressed && styles.pressed,
           ]}
         >
-          <AppText style={styles.createButtonText}>Create and check</AppText>
-          <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+          {isCreating ? (
+            <ActivityIndicator color="#FFFFFF" />
+          ) : (
+            <>
+              <AppText style={styles.createButtonText}>Create and check</AppText>
+              <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
+            </>
+          )}
         </Pressable>
         <AppText style={styles.privacyNote}>
           Your photo helps us find the right recycling advice.
@@ -227,6 +284,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
     borderRadius: 17,
     backgroundColor: "#526738",
+  },
+  createButtonDisabled: {
+    opacity: 0.55,
   },
   createButtonText: {
     color: "#FFFFFF",
