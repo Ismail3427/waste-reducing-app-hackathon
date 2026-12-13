@@ -149,7 +149,9 @@ const CreateAConversationComponent = () => {
             <ActivityIndicator color="#FFFFFF" />
           ) : (
             <>
-              <AppText style={styles.createButtonText}>Create and check</AppText>
+              <AppText style={styles.createButtonText}>
+                Create and check
+              </AppText>
               <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />
             </>
           )}

@@ -11,6 +11,6 @@ export const authClient = createAuthClient({
       storagePrefix: "wastereducingapp",
       storage: SecureStore,
     }),
-    jwtClient()
+    jwtClient(),
   ],
 });

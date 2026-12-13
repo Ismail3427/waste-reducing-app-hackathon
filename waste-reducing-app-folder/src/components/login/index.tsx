@@ -41,9 +41,7 @@ const LoginComponent = () => {
         <View style={styles.heading}>
           <AppText style={styles.eyebrow}>WELCOME BACK</AppText>
           <AppText style={styles.title}>Log in</AppText>
-          <AppText style={styles.subtitle}>
-            Pick up where you left off.
-          </AppText>
+          <AppText style={styles.subtitle}>Pick up where you left off.</AppText>
         </View>
         <View style={styles.item}>
           <AppText style={styles.label}>Email address</AppText>

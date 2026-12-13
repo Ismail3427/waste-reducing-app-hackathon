@@ -46,7 +46,11 @@ const ConversationComponent = ({ id }: { id: string }) => {
     setIsSending(true);
     try {
       const cookie = await authClient.getCookie();
-      await continueConversationRequest(cookie, conversations.conversationId, message);
+      await continueConversationRequest(
+        cookie,
+        conversations.conversationId,
+        message,
+      );
       setContent("");
       setConversations(await getConversations(cookie, id));
     } catch (error) {

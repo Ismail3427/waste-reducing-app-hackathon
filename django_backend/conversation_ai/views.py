@@ -106,7 +106,7 @@ def create_conversation(request):
         models.Message.objects.create(
             conversation=conversation,
             role=clean_data["role"],
-            content=f"How do a dispose of {" ".join(prediction.split("_"))}",
+            content=f"How do you dispose of {" ".join(prediction.split("_"))}",
         )
         image = Image.objects.create(image=clean_data["image"])
         project = Project.objects.create(
