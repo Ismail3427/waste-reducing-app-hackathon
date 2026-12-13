@@ -16,6 +16,21 @@ export default function RootTabsLayout() {
           ),
         }}
       />
+      {session?.user && (
+        <Tabs.Screen
+          name="create"
+          options={{
+            title: "Create a Conversation",
+            headerShown: false,
+            tabBarIcon: ({ focused }) => (
+              <Ionicons
+                name={focused ? "add-circle" : "add-circle-outline"}
+                size={24}
+              />
+            ),
+          }}
+        />
+      )}
     </Tabs>
   );
 }

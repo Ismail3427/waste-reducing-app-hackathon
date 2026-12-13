@@ -62,8 +62,6 @@ def get_converstaion_by_id(request):
 
     if not token:
         return Response({"error": "Missing UserJWT header"}, status=400)
-    
-    print(request.data)
 
     data = request.data or {}
     if not isinstance(data, dict):
@@ -73,8 +71,6 @@ def get_converstaion_by_id(request):
     user_id = parsed_token.get("userId")
 
     user = User.objects.get(userId=user_id)
-    
-    print(data.keys())
 
     project_id = data.get("id")
     print(project_id)

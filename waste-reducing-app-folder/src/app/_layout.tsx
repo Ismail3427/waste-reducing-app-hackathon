@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
 import { authClient } from "@/lib/auth-client";
 import { AppText } from "../../text";
+import * as SplashScreen from "expo-splash-screen";
 
 const CustomTheme = {
   ...DefaultTheme,
@@ -13,6 +14,11 @@ const CustomTheme = {
     background: "#f2f2f2",
   },
 };
+
+SplashScreen.setOptions({
+  duration: 1000,
+  fade: true,
+});
 
 export default function RootLayout() {
   const insets = useSafeAreaInsets();

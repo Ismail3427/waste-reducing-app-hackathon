@@ -71,58 +71,144 @@ const SignupComponent = () => {
 
   return (
     <View style={styles.main}>
-      <View style={styles.item}>
-        <AppText>Full Name</AppText>
-        <TextInput
-          placeholder="Test User"
-          value={name}
-          onChangeText={setName}
-        />
+      <View style={styles.card}>
+        <View style={styles.heading}>
+          <AppText style={styles.eyebrow}>GET STARTED</AppText>
+          <AppText style={styles.title}>Create your account</AppText>
+          <AppText style={styles.subtitle}>
+            Join us in making less waste.
+          </AppText>
+        </View>
+        <View style={styles.item}>
+          <AppText style={styles.label}>Full name</AppText>
+          <TextInput
+            mode="outlined"
+            placeholder="Your name"
+            outlineColor="#DDE5CD"
+            activeOutlineColor="#526738"
+            style={styles.input}
+            value={name}
+            onChangeText={setName}
+          />
+        </View>
+        <View style={styles.item}>
+          <AppText style={styles.label}>Email address</AppText>
+          <TextInput
+            mode="outlined"
+            placeholder="you@example.com"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            outlineColor="#DDE5CD"
+            activeOutlineColor="#526738"
+            style={styles.input}
+            value={email}
+            onChangeText={setEmail}
+          />
+        </View>
+        <View style={styles.item}>
+          <AppText style={styles.label}>Password</AppText>
+          <TextInput
+            mode="outlined"
+            placeholder="Create a password"
+            secureTextEntry
+            outlineColor="#DDE5CD"
+            activeOutlineColor="#526738"
+            style={styles.input}
+            value={password}
+            onChangeText={setPassword}
+          />
+        </View>
+        <Button
+          mode="contained"
+          onPress={handleLogin}
+          buttonColor="#526738"
+          textColor="#FFFFFF"
+          style={styles.submitButton}
+          contentStyle={styles.submitButtonContent}
+          labelStyle={styles.submitButtonLabel}
+        >
+          Create an account
+        </Button>
+        <View style={styles.footer}>
+          <AppText style={styles.footerText}>Already have an account? </AppText>
+          <Link href="/login">
+            <AppText style={styles.link}>Log in</AppText>
+          </Link>
+        </View>
       </View>
-      <View style={styles.item}>
-        <AppText>Email Address</AppText>
-        <TextInput
-          placeholder="user@example.com"
-          keyboardType="email-address"
-          value={email}
-          onChangeText={setEmail}
-        />
-      </View>
-      <View style={styles.item}>
-        <AppText>Password</AppText>
-        <TextInput
-          placeholder="SuperSecurePassword1234!"
-          secureTextEntry
-          value={password}
-          onChangeText={setPassword}
-        />
-      </View>
-      <Button mode="contained" onPress={handleLogin}>
-        Create an Account
-      </Button>
-      <Link href="/login">
-        <AppText style={styles.text}>Login</AppText>
-      </Link>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   main: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 15,
-    padding: 15,
+    flexGrow: 1,
+    minHeight: "100%",
+    justifyContent: "center",
+    padding: 20,
+    backgroundColor: "#F4F6EF",
   },
-
-  item: {
-    display: "flex",
-    flexDirection: "column",
+  card: {
+    width: "100%",
+    maxWidth: 520,
+    alignSelf: "center",
+    padding: 24,
+    gap: 18,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: "#E4E9DA",
+    backgroundColor: "#FFFFFF",
+  },
+  heading: {
     gap: 5,
+    marginBottom: 2,
   },
-
-  text: {
-    textAlign: "center",
+  eyebrow: {
+    color: "#718451",
+    fontSize: 13,
+    letterSpacing: 1,
+  },
+  title: {
+    color: "#263312",
+    fontSize: 29,
+  },
+  subtitle: {
+    color: "#68715C",
+    fontSize: 16,
+  },
+  item: {
+    gap: 7,
+  },
+  label: {
+    color: "#354426",
+    fontSize: 16,
+  },
+  input: {
+    backgroundColor: "#FFFFFF",
+  },
+  submitButton: {
+    marginTop: 2,
+    borderRadius: 14,
+  },
+  submitButtonContent: {
+    minHeight: 50,
+  },
+  submitButtonLabel: {
+    fontSize: 16,
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    flexWrap: "wrap",
+  },
+  footerText: {
+    color: "#68715C",
+    fontSize: 15,
+  },
+  link: {
+    color: "#526738",
+    fontSize: 15,
+    textDecorationLine: "underline",
   },
 });
 

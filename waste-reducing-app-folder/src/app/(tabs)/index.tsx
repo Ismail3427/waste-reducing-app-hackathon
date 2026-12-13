@@ -7,32 +7,54 @@ import { AppText } from "../../../text";
 import { router } from "expo-router";
 
 export default function Index() {
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
   const [data, setData] = useState(null);
+  const userId = session?.user.id;
 
   useEffect(() => {
-    if (session) {
-      async function run() {
-        const cookie = await authClient.getCookie();
-        const response = await axios.post(
-          `${process.env.EXPO_PUBLIC_API_URL}/cnn/get/`,
-          null,
-          {
-            headers: {
-              UserJWT: (await createUserIdJWT(cookie))!,
-            },
-          },
-        );
-        const data = response.data;
-        setData(data);
-      }
-      run();
-    } else {
-      setData(null);
-    }
-  }, data!);
+    if (!userId) return;
 
-  console.log(data);
+    async function run() {
+      const cookie = await authClient.getCookie();
+      const response = await axios.post(
+        `${process.env.EXPO_PUBLIC_API_URL}/cnn/get/`,
+        null,
+        {
+          headers: {
+            UserJWT: (await createUserIdJWT(cookie))!,
+          },
+        },
+      );
+      setData(response.data);
+    }
+    run();
+  }, [userId]);
+
+  if (isPending) {
+    return (
+      <View style={styles.loginRequired}>
+        <AppText style={styles.stateText}>Loading...</AppText>
+      </View>
+    );
+  }
+
+  if (!session) {
+    return (
+      <View style={styles.loginRequired}>
+        <AppText style={styles.loginTitle}>Please log in</AppText>
+        <AppText style={styles.stateText}>
+          Log in to view your conversations.
+        </AppText>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/login")}
+          style={styles.loginButton}
+        >
+          <AppText style={styles.loginButtonText}>Log in</AppText>
+        </Pressable>
+      </View>
+    );
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.mainContainer}>
@@ -136,6 +158,28 @@ const styles = StyleSheet.create({
   },
   stateText: {
     color: "#68715C",
+    fontSize: 16,
+  },
+  loginRequired: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 12,
+    padding: 24,
+  },
+  loginTitle: {
+    color: "#263312",
+    fontSize: 26,
+  },
+  loginButton: {
+    marginTop: 8,
+    paddingHorizontal: 22,
+    paddingVertical: 12,
+    borderRadius: 16,
+    backgroundColor: "#526738",
+  },
+  loginButtonText: {
+    color: "#FFFFFF",
     fontSize: 16,
   },
   projectCard: {

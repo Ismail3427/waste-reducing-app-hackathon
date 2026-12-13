@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "wastereducingappfolder.app"
-               BlueprintName = "wastereducingappfolder"
-               ReferencedContainer = "container:wastereducingappfolder.xcodeproj">
+               BuildableName = "TACL.app"
+               BlueprintName = "TACL"
+               ReferencedContainer = "container:TACL.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "wastereducingappfolderTests.xctest"
-               BlueprintName = "wastereducingappfolderTests"
-               ReferencedContainer = "container:wastereducingappfolder.xcodeproj">
+               BuildableName = "TACLTests.xctest"
+               BlueprintName = "TACLTests"
+               ReferencedContainer = "container:TACL.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "wastereducingappfolder.app"
-            BlueprintName = "wastereducingappfolder"
-            ReferencedContainer = "container:wastereducingappfolder.xcodeproj">
+            BuildableName = "TACL.app"
+            BlueprintName = "TACL"
+            ReferencedContainer = "container:TACL.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "wastereducingappfolder.app"
-            BlueprintName = "wastereducingappfolder"
-            ReferencedContainer = "container:wastereducingappfolder.xcodeproj">
+            BuildableName = "TACL.app"
+            BlueprintName = "TACL"
+            ReferencedContainer = "container:TACL.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
